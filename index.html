@@ -1,403 +1,243 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Hank's Texas Food Tour</title>
-<meta name="description" content="One Texan, driving the whole state, ranking every plate of BBQ, burgers, and more.">
+<meta name="description" content="One Texan, driving the whole state, ranking every plate of BBQ, burgers, Mexican, Italian and Asian food.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
-
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-  /* ============================================================
-     COLOR & TYPE SYSTEM
-     Change these values to re-theme the whole site at once.
-     ============================================================ */
-  :root{
-    --asphalt: #2B2A28;   /* dark road-grey, used for header/footer */
-    --paper:   #F1E9D6;   /* sun-bleached cream, main background */
-    --paper-2: #E8DDBF;   /* slightly darker card background */
-    --ink:     #211D19;   /* body text */
-    --barn:    #A32F2A;   /* barn-door red, primary accent */
-    --highway: #E8B33D;   /* road-line yellow, secondary accent */
-    --sage:    #5B6B45;   /* road-sign green, tertiary accent */
-    --line:    #C9BC98;   /* hairline borders */
-  }
+/* Layout: poster-style masthead, sticky category tabs, then one stack of restaurant "score cards" per category */
+:root {
+  --bg: #1C1714;        /* smokehouse black, from the poster */
+  --panel: #262019;
+  --line: #3d3329;
+  --fg: #F6E9D2;        /* butcher-paper cream */
+  --muted: #CDBFA8;
+  --gold: #F2B33D;      /* brisket bark gold */
+  --red: #C8452C;       /* hot-link red */
+  --soon: #8a7b66;
+  --display: 'Alfa Slab One', 'Rockwell', Georgia, serif;
+  --label: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg:#F6E9D2; --panel:#FFF7EA; --line:#e0cfb2; --fg:#1C1714; --muted:#5e5245; --gold:#a8700f; --red:#B23A24; --soon:#8a7b66; color-scheme: light; }
+}
 
-  *{ box-sizing:border-box; margin:0; padding:0; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 60px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+img { max-width: 100%; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    line-height:1.5;
-  }
+/* Masthead */
+header.mast { padding-block: 48px 32px; text-align: center; border-bottom: 2px solid var(--gold); }
+.eyebrow { font-family: var(--label); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-size: 14px; }
+h1 { font-family: var(--display); font-weight: 400; line-height: .95; margin: 14px 0 12px; font-size: clamp(42px, 9vw, 84px); text-wrap: balance; }
+h1 .big { display: block; color: var(--gold); font-size: 1.25em; }
+.tag { display: inline-block; background: var(--red); color: #FFF7EA; font-family: var(--label); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 6px 16px; font-size: 15px; transform: rotate(-1.5deg); }
+.lede { max-width: 58ch; margin: 22px auto 0; color: var(--muted); }
+.cta { margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { font-family: var(--label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; font-size: 15px; padding: 10px 20px; border-radius: 2px; }
+.btn-primary { background: var(--gold); color: #1C1714; }
+.btn-secondary { border: 1.5px solid var(--gold); color: var(--gold); }
+.latest { margin: 26px auto 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; align-items: baseline; border: 1px dashed var(--line); padding: 10px 18px; }
+.latest .eyebrow { color: var(--red); }
+.latest b { font-family: var(--label); font-size: 18px; color: var(--gold); }
 
-  h1,h2,h3{
-    font-family:'Oswald',sans-serif;
-    line-height:1.1;
-    letter-spacing:0.2px;
-  }
+/* Scale explainer */
+.scale { margin-block: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.scale h2, section h2 { font-family: var(--display); font-weight: 400; font-size: 26px; margin: 0 0 8px; color: var(--gold); }
+.scale p { margin: 0; color: var(--muted); max-width: 60ch; }
+.bands { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
+.bands li { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.bands b { font-family: var(--label); font-size: 17px; color: var(--gold); }
+.criteria { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--label); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; border: 1px solid var(--line); padding: 3px 10px; border-radius: 2px; color: var(--fg); }
 
-  a{ color:inherit; }
+/* Category tabs */
+nav.cats { position: sticky; top: 0; z-index: 5; background: var(--bg); border-block: 1px solid var(--line); }
+nav.cats .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; }
+nav.cats a { font-family: var(--label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: 6px 14px; white-space: nowrap; border-radius: 2px; }
+nav.cats a:hover, nav.cats a:focus-visible { color: var(--bg); background: var(--gold); outline: none; }
+nav.cats a span { color: var(--soon); font-weight: 500; }
 
-  .wrap{
-    max-width:900px;
-    margin:0 auto;
-    padding:0 24px;
-  }
+/* Category sections */
+section.cat { padding-block: 40px 8px; scroll-margin-top: 60px; }
+.cat-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 18px; }
+.cat-head h2 { font-size: 34px; margin: 0; }
+.cat-head .eyebrow { color: var(--muted); }
+.cards { display: grid; gap: 18px; }
 
-  /* ============================================================
-     HEADER
-     ============================================================ */
-  header{
-    background:var(--asphalt);
-    color:var(--paper);
-    padding:14px 0;
-    border-bottom:4px solid var(--highway);
-  }
-  header .wrap{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-  }
-  .brand{
-    font-family:'Oswald',sans-serif;
-    font-weight:700;
-    font-size:18px;
-    letter-spacing:0.3px;
-  }
-  nav a{
-    text-decoration:none;
-    font-size:14px;
-    font-weight:500;
-    color:var(--paper);
-    margin-left:22px;
-    opacity:0.85;
-  }
-  nav a:hover{ opacity:1; }
+article.spot { background: var(--panel); border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 150px; }
+.spot-main { padding: 20px 22px; min-width: 0; }
+.rank { font-family: var(--label); font-weight: 700; color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+.spot h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 2px 0 4px; line-height: 1.1; }
+.where { font-family: var(--label); font-size: 16px; color: var(--muted); letter-spacing: .03em; }
+.order { margin: 12px 0 0; font-size: 15px; }
+.order b { font-family: var(--label); text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-size: 13px; margin-right: 6px; }
+.review { margin: 10px 0 0; max-width: 62ch; }
+.facts { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.facts span b { color: var(--fg); font-weight: 600; }
+.facts a { color: var(--gold); }
 
-  /* ============================================================
-     HERO
-     One bold moment: the headline + the live "on the road" line.
-     ============================================================ */
-  .hero{
-    padding:64px 0 48px;
-    border-bottom:1px solid var(--line);
-  }
-  .hero h1{
-    font-size:clamp(36px, 6vw, 58px);
-    font-weight:700;
-    max-width:14ch;
-    color:var(--ink);
-  }
-  .hero h1 span{ color:var(--barn); }
-  .hero p{
-    margin-top:18px;
-    font-size:17px;
-    max-width:46ch;
-    color:#4A443C;
-  }
-  .hero-cta{
-    margin-top:28px;
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    display:inline-block;
-    padding:12px 20px;
-    font-family:'Oswald',sans-serif;
-    font-weight:600;
-    font-size:14px;
-    text-decoration:none;
-    border-radius:2px;
-  }
-  .btn-primary{
-    background:var(--barn);
-    color:var(--paper);
-  }
-  .btn-secondary{
-    background:transparent;
-    color:var(--ink);
-    border:1.5px solid var(--ink);
-  }
+.score { border-left: 1px dashed var(--line); padding: 20px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.num { font-family: var(--display); font-size: 54px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.num small { font-size: 18px; color: var(--muted); }
+.verdict { font-family: var(--label); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; background: var(--red); color: #FFF7EA; padding: 2px 10px; }
+.subs { width: 100%; display: grid; gap: 5px; font-family: var(--label); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sub { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+.bar { grid-column: 1 / -1; height: 4px; background: var(--line); }
+.bar i { display: block; height: 100%; background: var(--gold); }
 
-  /* Currently on the road strip */
-  .on-the-road{
-    margin-top:40px;
-    padding:16px 18px;
-    background:var(--asphalt);
-    color:var(--paper);
-    border-radius:2px;
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    flex-wrap:wrap;
-  }
-  .on-the-road .tag{
-    font-family:'Oswald',sans-serif;
-    font-weight:600;
-    color:var(--highway);
-    font-size:13px;
-  }
-  .on-the-road .stop{ font-size:15px; }
-  .on-the-road .score{
-    font-family:'Oswald',sans-serif;
-    font-weight:700;
-    color:var(--highway);
-  }
+.soon { border: 2px dashed var(--line); padding: 26px 22px; color: var(--muted); text-align: center; }
+.soon b { display: block; font-family: var(--display); font-weight: 400; font-size: 22px; color: var(--fg); margin-bottom: 4px; }
 
-  /* ============================================================
-     RANKINGS PREVIEW
-     Five cuisine cards, each a small roadside-plaque shape.
-     ============================================================ */
-  .rankings{ padding:56px 0; }
-  .rankings h2{
-    font-size:28px;
-    margin-bottom:6px;
-  }
-  .rankings > .wrap > p{
-    color:#4A443C;
-    margin-bottom:32px;
-    max-width:52ch;
-  }
-  .card-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
-    gap:16px;
-  }
-  .cuisine-card{
-    background:var(--paper-2);
-    border:1px solid var(--line);
-    border-left:5px solid var(--barn);
-    padding:18px 16px;
-  }
-  .cuisine-card.burger{ border-left-color:var(--sage); }
-  .cuisine-card.mexican{ border-left-color:#C77B3E; }
-  .cuisine-card.italian{ border-left-color:#7A8F5A; }
-  .cuisine-card.asian{ border-left-color:#7A5FA0; }
-  .cuisine-card h3{
-    font-size:16px;
-    margin-bottom:10px;
-  }
-  .cuisine-card .top-pick{
-    font-size:14px;
-    font-weight:500;
-  }
-  .cuisine-card .top-pick .name{ display:block; margin-bottom:2px; }
-  .cuisine-card .top-pick .place{ color:#5C5548; font-size:13px; }
+/* About */
+section.about { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); max-width: 700px; }
+section.about p { color: var(--muted); margin: 12px 0 0; }
 
-  /* ============================================================
-     REVIEWS
-     One card per restaurant: name + score on top, review below.
-     ============================================================ */
-  .reviews{ padding:8px 0 56px; }
-  .reviews h2{ font-size:28px; margin-bottom:6px; }
-  .reviews > .wrap > p{ color:#4A443C; margin-bottom:24px; max-width:60ch; }
-  .review-card{
-    background:var(--paper-2);
-    border:1px solid var(--line);
-    border-left:5px solid var(--sage);
-    padding:20px 18px;
-    margin-bottom:16px;
-  }
-  .review-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:12px;
-    flex-wrap:wrap;
-  }
-  .review-card h3{ font-size:22px; }
-  .review-card .big-score{
-    font-family:'Oswald',sans-serif;
-    font-weight:700;
-    font-size:26px;
-    color:var(--barn);
-  }
-  .review-card .meta{ color:#5C5548; font-size:14px; margin-top:4px; }
-  .review-card .order{ margin-top:12px; font-size:15px; }
-  .review-card .order b{ font-family:'Oswald',sans-serif; font-weight:600; color:var(--barn); margin-right:6px; }
-  .review-card .text{ margin-top:8px; max-width:65ch; }
-  .review-card .subs{ margin-top:10px; font-size:13px; color:#5C5548; }
+footer { margin-top: 48px; border-top: 2px solid var(--gold); padding-block: 26px 40px; text-align: center; color: var(--muted); font-size: 14px; }
+footer .eyebrow { display: block; margin-bottom: 6px; }
+footer a { color: var(--gold); }
 
-  /* ============================================================
-     ABOUT
-     ============================================================ */
-  .about{
-    padding:56px 0;
-    border-top:1px solid var(--line);
-  }
-  .about .wrap{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:20px;
-    max-width:700px;
-  }
-  .about h2{ font-size:26px; }
-  .about p{ margin-top:14px; color:#4A443C; }
-
-  /* ============================================================
-     FOOTER
-     ============================================================ */
-  footer{
-    background:var(--asphalt);
-    color:var(--paper);
-    padding:32px 0;
-    margin-top:20px;
-  }
-  footer .wrap{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:14px;
-  }
-  footer .social a{
-    text-decoration:none;
-    color:var(--paper);
-    margin-left:18px;
-    font-size:14px;
-    font-weight:500;
-  }
-  footer .fine{
-    font-size:13px;
-    color:#B8AF9F;
-  }
-
-  @media (max-width: 560px){
-    nav a{ margin-left:14px; font-size:13px; }
-    .hero{ padding:44px 0 36px; }
-    footer .wrap{ flex-direction:column; align-items:flex-start; }
-    footer .social a{ margin-left:0; margin-right:16px; }
-  }
+@media (max-width: 640px) {
+  .scale { grid-template-columns: 1fr; }
+  article.spot { grid-template-columns: 1fr; }
+  .score { border-left: 0; border-top: 1px dashed var(--line); flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .subs { flex: 1 1 200px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       EDIT ME: swap "Hank" for whatever channel/brand name you land on.
-       ============================================================ -->
-  <header>
-    <div class="wrap">
-      <div class="brand">Hank's Texas Food Tour</div>
-      <nav>
-        <a href="#rankings">Rankings</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#about">About</a>
-      </nav>
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Est. 2026 · Montgomery County, TX</div>
+    <h1>Hank's <span class="big">Texas</span> Food Tour</h1>
+    <span class="tag">Where every day is a cheat day</span>
+    <p class="lede">Driving Texas one plate at a time. Every spot here was tasted, scored on the same Hank Scale, and ranked inside its category: BBQ, Italian, Asian, Burgers and Mexican/Tex-Mex.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://www.tiktok.com/@brotherboudreaux" target="_blank" rel="noopener">Watch on TikTok</a>
+      <a class="btn btn-secondary" href="https://www.youtube.com/@hankhof2" target="_blank" rel="noopener">Watch on YouTube</a>
     </div>
-  </header>
+    <!-- HANK: update this line after every trip -->
+    <div class="latest"><span class="eyebrow">Latest stop</span><span>Lankford's Legendary Burgers, The Woodlands, TX</span><b>9.0 / 10</b></div>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="wrap">
-      <h1>One Texan. Every county.<br><span>Every plate, ranked.</span></h1>
-      <p>Driving around Texas one restaurant at a time, rating BBQ, burgers, Mexican, Italian, and Asian food so you know exactly where to stop next.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://www.tiktok.com/@brotherboudreaux" target="_blank" rel="noopener">Watch on TikTok</a>
-        <a class="btn btn-secondary" href="https://www.youtube.com/@hankhof2" target="_blank" rel="noopener">Watch on YouTube</a>
-      </div>
-
-      <!-- EDIT ME: update this line after every trip -->
-      <div class="on-the-road">
-        <span class="tag">Latest stop</span>
-        <span class="stop">Lankford's Legendary Burgers, The Woodlands, TX</span>
-        <span class="score">9.0 / 10</span>
+<div class="wrap">
+  <div class="scale">
+    <div>
+      <h2>The Hank Scale</h2>
+      <p>Every restaurant gets four scores out of 10. The big number is the average, rounded to one decimal. Flavor counts most in my head, but the math keeps me honest.</p>
+      <div class="criteria">
+        <span class="chip">Flavor</span><span class="chip">Value</span><span class="chip">Vibe</span><span class="chip">Worth the drive</span>
       </div>
     </div>
-  </section>
+    <ul class="bands">
+      <li><b>9.0–10</b><span>Legendary. Plan a road trip around it.</span></li>
+      <li><b>8.0–8.9</b><span>Go this week. A regular stop.</span></li>
+      <li><b>7.0–7.9</b><span>Solid. Go if you're nearby.</span></li>
+      <li><b>5.0–6.9</b><span>Fine. Order the one good thing.</span></li>
+      <li><b>Under 5</b><span>Skip it.</span></li>
+    </ul>
+  </div>
+</div>
 
-  <section class="rankings" id="rankings">
-    <div class="wrap">
-      <h2>Current top picks</h2>
-      <p>A running scoreboard, one category at a time. These are the current leaders.</p>
+<nav class="cats" aria-label="Categories"><div class="wrap" id="tabs"></div></nav>
 
-      <!-- EDIT ME: update names/scores as your rankings change -->
-      <div class="card-grid">
-        <div class="cuisine-card bbq">
-          <h3>BBQ</h3>
-          <div class="top-pick">
-            <span class="name">Coming soon</span>
-          </div>
-        </div>
-        <div class="cuisine-card burger">
-          <h3>Burgers</h3>
-          <div class="top-pick">
-            <span class="name">Madame Brioche Bistro</span>
-            <span class="place"> Conroe, TX &middot; 9.2</span>
-          </div>
-        </div>
-        <div class="cuisine-card mexican">
-          <h3>Mexican</h3>
-          <div class="top-pick">
-            <span class="name">Coming soon</span>
-          </div>
-        </div>
-        <div class="cuisine-card italian">
-          <h3>Italian</h3>
-          <div class="top-pick">
-            <span class="name">Coming soon</span>
-          </div>
-        </div>
-        <div class="cuisine-card asian">
-          <h3>Asian</h3>
-          <div class="top-pick">
-            <span class="name">Coming soon</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDIT ME: add a new review-card for every stop. Highest score goes first. -->
-  <section class="reviews" id="reviews">
-    <div class="wrap">
-      <h2>Burger reviews</h2>
-      <p>Every stop gets four scores out of 10: Flavor, Value, Vibe, and Worth the drive. The big number is the overall Hank Score.</p>
-
-      <article class="review-card">
-        <div class="review-top">
-          <h3>Madame Brioche Bistro</h3>
-          <span class="big-score">9.2 / 10</span>
-        </div>
-        <div class="meta">2400 FM 1488 Rd, Conroe, TX 77384 &middot; Madame Brioche Burger $16.50</div>
-        <p class="order"><b>Order this</b>The Madame Brioche Burger, beer-battered fries, and save room for the butter rolls</p>
-        <p class="text">My first burger stop on the tour, at a French-American bistro on FM 1488 near The Woodlands. It's run by David and Suzanne Partouche, who are the real deal from France. The Madame Brioche Burger ($16.50) is a half-pound fresh beef patty on a pretzel bun with brie, lettuce, tomato, caramelized jalape&ntilde;os and onions, saut&eacute;ed mushrooms, pickles, and thousand island dressing. The brie is mild and doesn't get in the way of this awesome burger. It was delicious. The beer-battered fries are great. The real surprise was the free homemade butter rolls they bring to the table. Those were a perfect 10.</p>
-      </article>
-
-      <article class="review-card">
-        <div class="review-top">
-          <h3>Lankford's Legendary Burgers</h3>
-          <span class="big-score">9.0 / 10</span>
-        </div>
-        <div class="meta">24 Waterway Ave, Ste 160, The Woodlands, TX 77380 &middot; Burger about $15</div>
-        <p class="order"><b>Order this</b>Firehouse Burger and the tallow fries</p>
-        <p class="text">The Houston burger legend now has a spot on The Woodlands Waterway. The Firehouse Burger brings the heat with habanero mustard, cayenne butter, and jalape&ntilde;os. Heads up: it is very hot, and next time I'm ordering one without the extreme heat. The tallow fries were sensational, a 9.5 on their own. The wait staff was very friendly and helpful, and about $15 for a burger this good is a fair deal. Grab a pour card and pick from more than 15 craft beers. Worth the drive? Yes.</p>
-        <div class="subs">Flavor 9 &middot; Value 9 &middot; Vibe 9 &middot; Worth the drive 9</div>
-      </article>
-    </div>
-  </section>
+<main class="wrap">
+  <div id="list"></div>
 
   <section class="about" id="about">
-    <div class="wrap">
-      <h2>About the tour</h2>
-      <!-- EDIT ME: swap this for your own bio -->
-      <p>Retired and finally putting the road trips to good use. I'm driving around Texas, starting in Montgomery County and working outward, rating every BBQ joint, burger stand, and taqueria I stop at. Eventually the plan is to push out into Oklahoma, Louisiana, El Paso, and Brownsville too.</p>
-      <p>No sponsorships, no fluff &mdash; just an honest scorecard from someone who's eaten a lot of brisket.</p>
-    </div>
+    <h2>About the tour</h2>
+    <p>Retired and finally putting the road trips to good use. I'm driving around Texas, starting in Montgomery County and working outward, rating every BBQ joint, burger stand, and taqueria I stop at. Eventually the plan is to push out into Oklahoma, Louisiana, El Paso, and Brownsville too.</p>
+    <p>No sponsorships, no fluff, just an honest scorecard from someone who's eaten a lot of brisket.</p>
   </section>
+</main>
 
-  <footer>
-    <div class="wrap">
-      <div class="fine">&copy; 2026 Hank's Texas Food Tour</div>
-      <div class="social">
-        <a href="https://www.tiktok.com/@brotherboudreaux" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.youtube.com/@hankhof2" target="_blank" rel="noopener">YouTube</a>
+<footer>
+  <div class="wrap">
+    <span class="eyebrow">Follow the tour</span>
+    New videos on <a href="https://www.tiktok.com/@brotherboudreaux" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.youtube.com/@hankhof2" target="_blank" rel="noopener">YouTube</a> · <b>hankstexasfoodtour.com</b><br>
+    Scores are one person's opinion. Hours and prices change, so check with the restaurant before you drive.<br>
+    &copy; 2026 Hank's Texas Food Tour
+  </div>
+</footer>
+
+<script>
+/* ===== HANK: EDIT YOUR RESTAURANTS HERE =====
+   To add a spot, copy one { ... } block into the right category and change the words.
+   Scores are 1-10. The big number is worked out for you from the four scores.
+   If you only have one overall number, use overall: 9.2 and leave scores: {} empty.
+   The page ranks each category automatically, highest score first. */
+const CATEGORIES = [
+  { id: "bbq", name: "BBQ", blurb: "Brisket · ribs · links", spots: [] },
+  { id: "burgers", name: "Burgers", blurb: "Smash · stacked · spicy", spots: [
+    { name: "Madame Brioche Bistro", city: "Conroe, TX",
+      address: "2400 FM 1488 Rd, Conroe, TX 77384", phone: "", hours: "",
+      price: "French-American bistro · Madame Brioche Burger $16.50",
+      order: "The Madame Brioche Burger, beer-battered fries, and save room for the butter rolls",
+      review: "My first burger stop on the tour, at a French-American bistro on FM 1488 near The Woodlands. It's run by David and Suzanne Partouche, who are the real deal from France. The Madame Brioche Burger ($16.50) is a half-pound fresh beef patty on a pretzel bun with brie, lettuce, tomato, caramelized jalapeños and onions, sautéed mushrooms, pickles, and thousand island dressing. The brie is mild and doesn't get in the way of this awesome burger. It was delicious. The beer-battered fries are great. The real surprise was the free homemade butter rolls they bring to the table. Those were a perfect 10.",
+      overall: 9.2, scores: {}, link: "" },
+    { name: "Lankford's Legendary Burgers", city: "The Woodlands, TX",
+      address: "24 Waterway Ave, Ste 160, The Woodlands, TX 77380", phone: "",
+      hours: "",
+      price: "Burger about $15 · Craft beer on tap",
+      order: "Firehouse Burger and the tallow fries",
+      review: "The Houston burger legend now has a spot on The Woodlands Waterway. The Firehouse Burger brings the heat with habanero mustard, cayenne butter, and jalapeños. Heads up: it is very hot, and next time I'm ordering one without the extreme heat. The tallow fries were sensational, a 9.5 on their own. The wait staff was very friendly and helpful, and about $15 for a burger this good is a fair deal. Grab a pour card and pick from more than 15 craft beers. Worth the drive? Yes.",
+      scores: { flavor: 9, value: 9, vibe: 9, drive: 9 }, link: "" }
+  ]},
+  { id: "mexican", name: "Mexican & Tex-Mex", blurb: "Tacos · Tex-Mex · salsa", spots: [] },
+  { id: "italian", name: "Italian", blurb: "Pasta · pizza · red sauce", spots: [] },
+  { id: "asian", name: "Asian", blurb: "Sushi · pho · Chinese · Thai", spots: [] }
+];
+
+const LABELS = { flavor: "Flavor", value: "Value", vibe: "Vibe", drive: "Worth the drive" };
+function avg(s){ const v = Object.values(s); return Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10; }
+function verdict(n){ return n>=9?"Legendary":n>=8?"Go this week":n>=7?"Solid":n>=5?"Fine":"Skip it"; }
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+const tabs = document.getElementById("tabs"), list = document.getElementById("list");
+tabs.innerHTML = CATEGORIES.map(c => `<a href="#${c.id}">${c.name} <span>${c.spots.length}</span></a>`).join("") + `<a href="#about">About</a>`;
+list.innerHTML = CATEGORIES.map(c => {
+  const ranked = c.spots.map(s => ({...s, total: s.overall ?? avg(s.scores)})).sort((a,b)=>b.total-a.total);
+  const cards = ranked.length ? ranked.map((s,i) => `
+    <article class="spot">
+      <div class="spot-main">
+        <div class="rank">#${i+1} in ${esc(c.name)}</div>
+        <h3>${esc(s.name)}</h3>
+        <div class="where">${esc(s.city)} · ${esc(s.price)}</div>
+        <p class="order"><b>Order this</b>${esc(s.order)}</p>
+        <p class="review">${esc(s.review)}</p>
+        <div class="facts">
+          <span><b>Address:</b> ${esc(s.address)}</span>
+          ${s.phone ? `<span><b>Phone:</b> ${esc(s.phone)}</span>` : ""}
+          ${s.hours ? `<span><b>Hours:</b> ${esc(s.hours)}</span>` : ""}
+          <span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+' '+s.address)}" target="_blank" rel="noopener">Directions</a>${s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">Website</a>`:""}</span>
+        </div>
       </div>
-    </div>
-  </footer>
+      <div class="score">
+        <div class="num">${s.total.toFixed(1)}<small>/10</small></div>
+        <div class="verdict">${verdict(s.total)}</div>
+        <div class="subs">${Object.entries(s.scores).map(([k,v]) => `
+          <div class="sub"><span>${LABELS[k]}</span><span>${v}</span><div class="bar"><i style="width:${v*10}%"></i></div></div>`).join("")}
+        </div>
+      </div>
+    </article>`).join("")
+    : `<div class="soon"><b>Coming soon</b>Hank is still eating his way through the ${esc(c.name)} spots. Watch TikTok and YouTube for the first review.</div>`;
+  return `<section class="cat" id="${c.id}">
+    <div class="cat-head"><h2>${esc(c.name)}</h2><span class="eyebrow">${esc(c.blurb)}</span></div>
+    <div class="cards">${cards}</div>
+  </section>`;
+}).join("");
+</script>
 
 </body>
 </html>
