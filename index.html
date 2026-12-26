@@ -75,6 +75,7 @@ section.cat { padding-block: 40px 8px; scroll-margin-top: 60px; }
 
 article.spot { background: var(--panel); border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 150px; }
 .spot-main { padding: 20px 22px; min-width: 0; }
+.spot-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0 0 14px; border: 1px solid var(--line); }
 .rank { font-family: var(--label); font-weight: 700; color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
 .spot h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 2px 0 4px; line-height: 1.1; }
 .where { font-family: var(--label); font-size: 16px; color: var(--muted); letter-spacing: .03em; }
@@ -127,7 +128,7 @@ footer a { color: var(--gold); }
       <a class="btn btn-secondary" href="https://www.youtube.com/@hankhof2" target="_blank" rel="noopener">Watch on YouTube</a>
     </div>
     <!-- HANK: update this line after every trip -->
-    <div class="latest"><span class="eyebrow">Latest stop</span><span>Rancho Grande Bar &amp; Grill, Magnolia, TX</span><b>9.3 / 10</b></div>
+    <div class="latest"><span class="eyebrow">Latest stop</span><span>Bar A BBQ, Montgomery, TX</span><b>9.6 / 10</b></div>
   </div>
 </header>
 
@@ -178,7 +179,16 @@ footer a { color: var(--gold); }
    If you only have one overall number, use overall: 9.2 and leave scores: {} empty.
    The page ranks each category automatically, highest score first. */
 const CATEGORIES = [
-  { id: "bbq", name: "BBQ", blurb: "Brisket · ribs · links", spots: [] },
+  { id: "bbq", name: "BBQ", blurb: "Brisket · ribs · links", spots: [
+    { name: "Bar A BBQ", city: "Montgomery, TX",
+      address: "21149 Eva St, Montgomery, TX 77356", phone: "(936) 548-5658",
+      hours: "Tue–Fri & Sun 10:45am–6pm, Sat 8am–6pm, or until sold out",
+      price: "Two-meat plate $28 · About $60 for two",
+      order: "Two-meat plate with brisket and jalapeño cheese sausage, and the chocolate cornbread pudding",
+      review: "My first BBQ stop on the tour, in downtown Montgomery. I got the two-meat plate ($28). The brisket was very moist and delicious, with an end piece covered in bark, and the jalapeño cheese sausage was sensational. The only two sides left were cucumber salad and dirty rice with brisket, and both were delicious. For dessert I had the chocolate cornbread pudding. Lunch for two came to about $60. I met the owner, who I recognized from YouTube, and he is awesome. He asked if his staff treated us well, and I said absolutely. I was so excited to be there that I couldn't stop smiling. I went at lunch two days before Christmas, so the line was short, about a 10-minute wait, even with lots of people picking up to-go orders. There are plenty of tables outside.",
+      scores: { flavor: 9.6, value: 9.3, vibe: 9.5, drive: 9.8 }, link: "https://www.barabbq.com/location", linkLabel: "Website & menu",
+      photo: "images/bar-a-bbq-tray.jpg", photoAlt: "Bar A BBQ tray with brisket, jalapeño cheese sausage, cucumber salad, dirty rice and chocolate cornbread pudding" }
+  ]},
   { id: "burgers", name: "Burgers", blurb: "Smash · stacked · spicy", spots: [
     { name: "Madame Brioche Bistro", city: "Conroe, TX",
       address: "2400 FM 1488 Rd, Conroe, TX 77384", phone: "", hours: "",
@@ -207,7 +217,7 @@ const CATEGORIES = [
 ];
 
 const LABELS = { flavor: "Flavor", value: "Value", vibe: "Vibe", drive: "Worth the drive" };
-function avg(s){ const v = Object.values(s); return Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10; }
+function avg(s){ const v = Object.values(s); return Math.round(v.reduce((a,b)=>a+b,0)/v.length*10 + 1e-9)/10; } /* tiny nudge so 9.55 rounds up to 9.6 */
 function verdict(n){ return n>=9?"Legendary":n>=8?"Go this week":n>=7?"Solid":n>=5?"Fine":"Skip it"; }
 function esc(t){ return String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
@@ -218,6 +228,7 @@ list.innerHTML = CATEGORIES.map(c => {
   const cards = ranked.length ? ranked.map((s,i) => `
     <article class="spot">
       <div class="spot-main">
+        ${s.photo ? `<img class="spot-photo" src="${esc(s.photo)}" alt="${esc(s.photoAlt || s.name)}" loading="lazy">` : ""}
         <div class="rank">#${i+1} in ${esc(c.name)}</div>
         <h3>${esc(s.name)}</h3>
         <div class="where">${esc(s.city)} · ${esc(s.price)}</div>
