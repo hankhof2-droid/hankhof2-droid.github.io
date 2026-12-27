@@ -185,8 +185,9 @@ const CATEGORIES = [
       hours: "Tue–Fri & Sun 10:45am–6pm, Sat 8am–6pm, or until sold out",
       price: "Two-meat plate $28 · About $60 for two",
       order: "Two-meat plate with brisket and jalapeño cheese sausage, and the chocolate cornbread pudding",
-      review: "My first BBQ stop on the tour, in downtown Montgomery. I got the two-meat plate ($28). The brisket was very moist and delicious, with an end piece covered in bark, and the jalapeño cheese sausage was sensational. The only two sides left were cucumber salad and dirty rice with brisket, and both were delicious. For dessert I had the chocolate cornbread pudding. Lunch for two came to about $60. I met the owner, who I recognized from YouTube, and he is awesome. He asked if his staff treated us well, and I said absolutely. I was so excited to be there that I couldn't stop smiling. I went at lunch two days before Christmas, so the line was short, about a 10-minute wait, even with lots of people picking up to-go orders. There are plenty of tables outside.",
+      review: "My first BBQ stop on the tour, in downtown Montgomery. Bar A is rated #6 in the state on Texas Barbecue's 2026 Top 50, and there's a Texas Monthly Top 50 sign out front. I got the two-meat plate ($28). The brisket was very moist and delicious, with an end piece covered in bark, and the jalapeño cheese sausage was sensational. The only two sides left were cucumber salad and dirty rice with brisket, and both were delicious. For dessert I had the chocolate cornbread pudding. Lunch for two came to about $60. I met the owner, who I recognized from YouTube, and he is awesome. He asked if his staff treated us well, and I said absolutely. I was so excited to be there that I couldn't stop smiling. I went at lunch two days before Christmas, so the line was short, about a 10-minute wait, even with lots of people picking up to-go orders. There are plenty of tables outside.",
       scores: { flavor: 9.6, value: 9.3, vibe: 9.5, drive: 9.8 }, link: "https://www.barabbq.com/location", linkLabel: "Website & menu",
+      extraLink: "https://texas-barbecue.com/the-2026-texas-barbecue-top-50/", extraLabel: "#6 on Texas Barbecue Top 50",
       photo: "images/bar-a-bbq-tray.jpg", photoAlt: "Bar A BBQ tray with brisket, jalapeño cheese sausage, cucumber salad, dirty rice and chocolate cornbread pudding" }
   ]},
   { id: "burgers", name: "Burgers", blurb: "Smash · stacked · spicy", spots: [
@@ -238,7 +239,7 @@ list.innerHTML = CATEGORIES.map(c => {
           <span><b>Address:</b> ${esc(s.address)}</span>
           ${s.phone ? `<span><b>Phone:</b> ${esc(s.phone)}</span>` : ""}
           ${s.hours ? `<span><b>Hours:</b> ${esc(s.hours)}</span>` : ""}
-          <span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+' '+s.address)}" target="_blank" rel="noopener">Directions</a>${s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.linkLabel || "Website")}</a>`:""}</span>
+          <span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+' '+s.address)}" target="_blank" rel="noopener">Directions</a>${s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.linkLabel || "Website")}</a>`:""}${s.extraLink?` · <a href="${esc(s.extraLink)}" target="_blank" rel="noopener">${esc(s.extraLabel || "More")}</a>`:""}</span>
         </div>
       </div>
       <div class="score">
