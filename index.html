@@ -76,6 +76,8 @@ section.cat { padding-block: 40px 8px; scroll-margin-top: 60px; }
 article.spot { background: var(--panel); border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 150px; }
 .spot-main { padding: 20px 22px; min-width: 0; }
 .spot-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin: 0 0 14px; border: 1px solid var(--line); }
+.spot-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: -6px 0 14px; }
+.spot-thumbs img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
 .rank { font-family: var(--label); font-weight: 700; color: var(--red); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
 .spot h3 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 2px 0 4px; line-height: 1.1; }
 .where { font-family: var(--label); font-size: 16px; color: var(--muted); letter-spacing: .03em; }
@@ -196,7 +198,12 @@ const CATEGORIES = [
       price: "French-American bistro · Madame Brioche Burger $16.50",
       order: "The Madame Brioche Burger, beer-battered fries, and save room for the butter rolls",
       review: "My first burger stop on the tour, at a French-American bistro on FM 1488 near The Woodlands. It's run by David and Suzanne Partouche, who are the real deal from France. The Madame Brioche Burger ($16.50) is a half-pound fresh beef patty on a pretzel bun with brie, lettuce, tomato, caramelized jalapeños and onions, sautéed mushrooms, pickles, and thousand island dressing. The brie is mild and doesn't get in the way of this awesome burger. It was delicious. The beer-battered fries are great. The real surprise was the free homemade butter rolls they bring to the table. Those were a perfect 10.",
-      overall: 9.2, scores: {}, link: "" },
+      overall: 9.2, scores: {}, link: "",
+      photo: "images/madame-brioche-burger.jpg", photoAlt: "The Madame Brioche Burger with beer-battered fries",
+      morePhotos: [
+        { src: "images/madame-brioche-rolls.jpg", alt: "Free homemade butter rolls under the table lamp" },
+        { src: "images/madame-brioche-logo.jpg", alt: "Madame Brioche Bistro logo sign" }
+      ] },
     { name: "Lankford's Legendary Burgers", city: "The Woodlands, TX",
       address: "24 Waterway Ave, Ste 160, The Woodlands, TX 77380", phone: "",
       hours: "",
@@ -231,6 +238,7 @@ list.innerHTML = CATEGORIES.map(c => {
     <article class="spot">
       <div class="spot-main">
         ${s.photo ? `<img class="spot-photo" src="${esc(s.photo)}" alt="${esc(s.photoAlt || s.name)}" loading="lazy">` : ""}
+        ${s.morePhotos ? `<div class="spot-thumbs">${s.morePhotos.map(m => `<img src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy">`).join("")}</div>` : ""}
         <div class="rank">#${i+1} in ${esc(c.name)}</div>
         <h3>${esc(s.name)}</h3>
         <div class="where">${esc(s.city)} · ${esc(s.price)}</div>
